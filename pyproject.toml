@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beat-sync"
+version = "0.1.0"
+description = "分析音频节拍，导出卡点时间戳清单供视频剪辑使用 | Detect audio beats and export cut-point timestamps (SRT/CSV/TXT/JSON) for video editing."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "123l456933" }]
+keywords = ["beat-detection", "video-editing", "audio", "srt", "librosa"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Multimedia :: Video",
+]
+# The core package has NO required dependencies: formatting, exporting,
+# filtering, BPM maths, the CLI and the built-in WAV detector are all
+# pure standard library.
+dependencies = []
+
+[project.optional-dependencies]
+# Accurate beat tracking + mp3/m4a/flac support.
+librosa = ["librosa>=0.10"]
+
+[project.scripts]
+beat-sync = "beat_sync.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/123l456933/beat-sync"
+
+[tool.setuptools.packages.find]
+include = ["beat_sync*"]
